@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>REDLIVE.ca</title>
-  <meta name="description" content="REDLIVE.ca — software development and IT services: mobile and web applications. Placeholder site, coming soon.">
+  <meta name="description" content="REDLIVE.ca — software development and IT services in British Columbia: mobile and web applications, maintenance and support.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" href="favicon.png">
   <meta name="theme-color" content="#0B0B0C">
@@ -39,15 +39,6 @@
     img{max-width:100%;height:auto;display:block;}
     a{color:inherit;text-decoration:none;}
     a:hover{color:var(--red);}
-    .banner{
-      background:var(--red-deep);
-      color:#fff;
-      text-align:center;
-      font-size:12px;font-weight:600;
-      letter-spacing:.18em;text-transform:uppercase;
-      padding:12px 16px;
-      line-height:1.4;
-    }
     .wrap{width:min(1024px,calc(100% - 80px));margin:0 auto;}
     header{
       display:flex;align-items:center;justify-content:space-between;
@@ -63,11 +54,6 @@
     nav a{
       display:inline-flex;align-items:center;justify-content:center;
       min-height:44px;padding:10px 4px;
-    }
-    .pill{
-      display:inline-flex;align-items:center;justify-content:center;
-      border:1px solid var(--line);padding:8px 14px;border-radius:999px;
-      color:var(--muted);letter-spacing:.14em;min-height:44px;
     }
     .hero{padding:clamp(40px,6vw,72px) 0 clamp(28px,4vw,40px);}
     .eyebrow{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:20px;}
@@ -116,12 +102,14 @@
       letter-spacing:-0.03em;line-height:1;text-transform:uppercase;margin-bottom:20px;
     }
     .split p{color:var(--muted);max-width:36em;}
-    .ghost{
+    .contact-btn{
       margin-top:28px;display:inline-flex;align-items:center;justify-content:center;
-      border:1px solid var(--line);color:var(--muted);
-      padding:14px 18px;min-height:44px;font-size:12px;font-weight:600;
+      background:var(--red);color:#fff;border:1px solid var(--red);
+      padding:14px 22px;min-height:44px;font-size:12px;font-weight:600;
       letter-spacing:.14em;text-transform:uppercase;
     }
+    .contact-btn:hover{background:var(--red-deep);border-color:var(--red-deep);color:#fff;}
+    .contact-btn:focus-visible{outline:2px solid #fff;outline-offset:3px;color:#fff;}
     footer{
       border-top:1px solid var(--line);
       padding:28px 0 56px;
@@ -141,7 +129,6 @@
 
     @media (max-width:480px){
       .wrap{width:calc(100% - 32px);}
-      .banner{letter-spacing:.1em;font-size:11px;padding:12px;}
       header{flex-direction:column;align-items:flex-start;padding:18px 0;gap:4px;}
       header img.logo{height:28px;}
       nav{width:100%;justify-content:flex-start;gap:0 4px;}
@@ -153,22 +140,20 @@
   </style>
 </head>
 <body>
-  <div class="banner">Placeholder site — coming soon</div>
   <div class="wrap">
     <header>
-      <a href="index.html"><img class="logo" src="logo-dark.svg" alt="REDLIVE CA"></a>
+      <a href="index.html"><img class="logo" src="logo-dark.svg" alt="REDLIVE"></a>
       <nav>
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
-        <span class="pill">Soon</span>
       </nav>
     </header>
 
     <section class="hero">
-      <p class="eyebrow">British Columbia · Temporary placeholder</p>
+      <p class="eyebrow">IT services · British Columbia</p>
       <h1>Mobile.<br>Web.<br><span class="red">Maintained.</span></h1>
-      <p class="lede">Software development and IT services — design, development, and maintenance of mobile and web applications. This is a temporary placeholder, not a finished website.</p>
+      <p class="lede">Software development and IT services — design, development, and maintenance of mobile and web applications.</p>
     </section>
   </div>
 
@@ -199,19 +184,29 @@
       <section id="about">
         <p class="kicker">About</p>
         <h2>Based in BC.</h2>
-        <p>REDLIVE CA is a sole proprietorship in British Columbia. The practice covers software development and IT services, including the design, development, and maintenance of mobile and web applications.</p>
+        <p>REDLIVE is a sole proprietorship in British Columbia. The practice covers software development and IT services, including the design, development, and maintenance of mobile and web applications.</p>
       </section>
       <section id="contact">
         <p class="kicker">Contact</p>
-        <h2>Not live yet.</h2>
-        <p>Contact details have not been published on this placeholder. This page cannot receive messages or bookings.</p>
-        <span class="ghost">Contact — coming soon</span>
+        <h2>Inbox open — humans on duty</h2>
+        <p>Dreaming up a website, an app, a database, or an integration that ties them together — or need a fix for one that's acting up? Drop us a line. A real person reads every message, usually before your coffee gets cold.</p>
+        <a class="contact-btn" id="contact-email" data-email="contact@redlive.ca" data-subject="Inquiry from redlive.ca">Email us</a>
+        <script>
+          (function () {
+            var el = document.getElementById("contact-email");
+            if (!el) return;
+            var email = el.getAttribute("data-email");
+            if (!email) return;
+            var subject = el.getAttribute("data-subject") || "";
+            el.href = "mailto:" + email + (subject ? "?subject=" + encodeURIComponent(subject) : "");
+          })();
+        </script>
       </section>
     </div>
 
     <footer>
-      <p>© 2026 REDLIVE CA · BC, Canada</p>
-      <p>Temporary placeholder software — not a live website.</p>
+      <p>© 2026 REDLIVE · BC, Canada</p>
+      <p>Software development and IT services</p>
     </footer>
   </div>
 </body>
