@@ -1,18 +1,10 @@
-<!doctype html>
-<html lang="en-CA"><head><meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow, nosnippet">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VILD Privacy Policies | REDLIVE</title>
-<link rel="canonical" href="https://redlive.ca/vild/privacy">
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:46rem;padding:0 5% 3rem;font:1.08rem/1.63 system-ui,sans-serif;color:#192e30;background:#fafbf8;overflow-wrap:anywhere}
-@media(min-width:800px){body{padding:0 2rem 4rem}}
-nav,footer{display:flex;flex-wrap:wrap;gap:1.2rem;padding:1.4rem 0;border-bottom:1px solid #cedbd5;font-size:.95rem}
-nav strong{margin-right:auto;letter-spacing:.1em}a{color:#006556;text-underline-offset:.2em}a:hover{color:#111}
-h1,h2{line-height:1.18;letter-spacing:-.03em}h1{font-size:clamp(2rem,6vw,3rem);margin:1em 0 .4em}h2{margin:1.7em 0 .5em;font-size:1.4rem}
-aside{background:#e3f3eb;padding:1.2rem;border-radius:.65rem;margin:1.5rem 0}aside h2{margin:0}aside p:last-child{margin-bottom:0}footer{border-top:1px solid #cedbd5;border-bottom:none;margin-top:3rem}small{color:#46625b}
-</style></head><body>
-<nav><strong>VILD</strong><a href="/vild/privacy">Privacy</a><a href="/vild/terms">Terms</a><a href="/vild/support">Support</a></nav>
-<main><h1>VILD Privacy Policies</h1>
-<p>Choose the app you use.</p><h2><a href="/vild/client/privacy">VILD CLIENT Privacy Policy</a></h2><p>I book services and manage tasks.</p><h2><a href="/vild/pro/privacy">VILD PRO Privacy Policy</a></h2><p>I provide services and receive payouts.</p>
-</main><footer>REDLIVE · Duncan, BC, Canada <a href="mailto:info@redlive.ca">info@redlive.ca</a></footer></body></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,nosnippet"><title>Private page | REDLIVE</title>
+<style>body{background:#f5f8f6;color:#16332f;font:17px system-ui;margin:15vh auto;width:min(86%,23rem)}input,button{box-sizing:border-box;width:100%;padding:.85em;font:inherit;border:1px solid #597870;border-radius:.5em;margin:.5em 0}button{background:#145949;color:white;cursor:pointer}</style>
+<main>REDLIVE<h1>Private page</h1><form><label>Password<input type=password autocomplete="current-password" required></label><button>Open page</button><p role=status></p></form></main>
+<script>async function unlock(p,s,i,d){
+ const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey'])
+ const bytes=x=>Uint8Array.from(atob(x),ch=>ch.charCodeAt(0))
+ const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:bytes(s)},raw,{name:'AES-GCM',length:256},false,['decrypt'])
+ return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(i)},k,bytes(d)))
+}
+document.querySelector('form').onsubmit=async e=>{e.preventDefault();try{const html=await unlock(document.querySelector('input').value,...["32v+M9R6bbFLnxnnxxHuKw==","2WF9DSztsv83hKL5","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"]); document.open();document.write(html);document.close()}catch{document.querySelector('p').textContent='Unable to open this page. Check the password and try again.'}}</script></html>
